@@ -1,0 +1,142 @@
+</nav>
+</header>
+
+<section class="home" id="home">
+<p>WELCOME TO MY PORTFOLIO</p>
+<h1>Hello, I'm <span class="gradient">Praneeth</span></h1>
+<h2><span id="typing"></span></h2>
+<p>B.Tech Student | Aspiring Software Developer</p>
+<p>REGD: 261FA04E96</p>
+<a href="#about" class="btn">Explore More</a>
+<a href="#projects" class="btn">My Projects</a>
+</section>
+
+<section id="about">
+<h2 class="heading">About <span class="gradient">Me</span></h2>
+<div class="card reveal">
+<h2>Jadda Venkata Sai Praneeth Kumar</h2>
+<p>I am a B.Tech student from Andhra Pradesh, India. I am passionate about programming, technology and web development.</p>
+<p>My ambition is to become a skilled software developer and create innovative projects.</p>
+</div>
+</section>
+
+<section id="skills">
+<h2 class="heading">My <span class="gradient">Skills</span></h2>
+<div class="skills">
+<div class="skill reveal"><h3>C Programming</h3><div class="bar"><div class="progress" data-width="75%"></div></div></div>
+<div class="skill reveal"><h3>Python</h3><div class="bar"><div class="progress" data-width="70%"></div></div></div>
+<div class="skill reveal"><h3>HTML</h3><div class="bar"><div class="progress" data-width="85%"></div></div></div>
+<div class="skill reveal"><h3>CSS</h3><div class="bar"><div class="progress" data-width="75%"></div></div></div>
+<div class="skill reveal"><h3>JavaScript</h3><div class="bar"><div class="progress" data-width="65%"></div></div></div>
+<div class="skill reveal"><h3>MS Excel</h3><div class="bar"><div class="progress" data-width="80%"></div></div></div>
+</div>
+</section>
+
+<section id="education">
+<h2 class="heading">My <span class="gradient">Education</span></h2>
+<div class="card reveal">
+<h3>Bachelor of Technology (B.Tech)</h3>
+<p>Currently pursuing B.Tech.</p>
+<p>Registration: 261FA04E96</p>
+<p>Location: Andhra Pradesh, India</p>
+</div>
+</section>
+
+<section id="projects">
+<h2 class="heading">My <span class="gradient">Projects</span></h2>
+<div class="projects">
+<div class="card reveal"><div class="project-icon">💻</div><h3>Portfolio Website</h3><p>Personal website using HTML, CSS and JavaScript.</p></div>
+<div class="card reveal"><div class="project-icon">🕒</div><h3>Digital Clock</h3><p>A digital clock project.</p></div>
+<div class="card reveal"><div class="project-icon">🧮</div><h3>Calculator</h3><p>Calculator for mathematical operations.</p></div>
+</div>
+</section>
+
+<section id="section53">
+<h2 class="heading"><span class="gradient">Section 53</span></h2>
+<div class="card reveal">
+<h2>Section 53 – Our Community 🚀</h2>
+<p>Learning together, sharing ideas, teamwork and creating memorable moments.</p>
+<h3 class="gradient">Together We Grow!</h3>
+</div>
+</section>
+
+<footer>
+<h2 class="gradient">PRANEETH.</h2>
+<p>Student Portfolio | Aspiring Software Developer</p>
+<p>© 2026 All Rights Reserved.</p>
+</footer>
+
+<button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function toggleMenu(){
+document.getElementById("nav").classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("nav").classList.remove("active");
+});
+});
+
+const words=["B.Tech Student","Aspiring Software Developer","Web Developer","Programmer"];
+let wordIndex=0,charIndex=0,deleting=false;
+
+function typeEffect(){
+let current=words[wordIndex];
+document.getElementById("typing").textContent=
+current.substring(0,charIndex);
+
+if(!deleting && charIndex<current.length){
+charIndex++;
+setTimeout(typeEffect,100);
+}else if(deleting && charIndex>0){
+charIndex--;
+setTimeout(typeEffect,50);
+}else{
+deleting=!deleting;
+if(!deleting) wordIndex=(wordIndex+1)%words.length;
+setTimeout(typeEffect,800);
+}
+}
+typeEffect();
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+const progress=entry.target.querySelectorAll(".progress");
+progress.forEach(bar=>{
+bar.style.width=bar.dataset.width;
+});
+}
+});
+},{threshold:0.15});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+observer.observe(el);
+});
+
+window.addEventListener("scroll",()=>{
+document.getElementById("top").style.display=
+window.scrollY>300?"block":"none";
+});
+</script>
+
+</body>
+</html>## Hi there 👋
+
+<!--
+**praneeth-91/praneeth-91** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+
+Here are some ideas to get you started:
+
+- 🔭 I’m currently working on ...
+- 🌱 I’m currently learning ...
+- 👯 I’m looking to collaborate on ...
+- 🤔 I’m looking for help with ...
+- 💬 Ask me about ...
+- 📫 How to reach me: ...
+- 😄 Pronouns: ...
+- ⚡ Fun fact: ...
+-->
